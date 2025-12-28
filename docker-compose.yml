@@ -1,0 +1,11 @@
+services:
+  k8s-monitor:
+    build: .
+    ports:
+      - "8501:8501"
+    volumes:
+      - ~/.kube:/root/.kube:ro
+    environment:
+      - KUBECONFIG=/root/.kube/config
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
